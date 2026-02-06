@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>San Valentino</title>
+    <style>
+      :root {
+        --bg: #fde7ea;
+        --card: #fff7f2;
+        --text: #2f1f1b;
+        --muted: #6c4f47;
+        --yes: #ff6b6b;
+        --maybe: #ffb56b;
+        --no: #8d99ae;
+        --shadow: 0 20px 60px rgba(47, 31, 27, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 20% 5%, rgba(255, 214, 165, 0.9), transparent 40%),
+          radial-gradient(circle at top, #ffe9dc 0%, #fde7ea 55%),
+          linear-gradient(180deg, #ffe7c7 0%, #f7c186 38%, #ef9a74 62%, #f6d1c2 85%, #fde7ea 100%);
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      body::before {
+        background:
+          radial-gradient(circle at 50% 18%, rgba(255, 190, 92, 0.9), rgba(255, 190, 92, 0) 55%),
+          radial-gradient(circle at 70% 8%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 45%),
+          linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 45%);
+        opacity: 0.75;
+      }
+
+      body::after {
+        background:
+          repeating-linear-gradient(
+            120deg,
+            rgba(255, 255, 255, 0.18) 0px,
+            rgba(255, 255, 255, 0.18) 2px,
+            transparent 2px,
+            transparent 10px
+          ),
+          radial-gradient(circle at 15% 65%, rgba(34, 29, 21, 0.8) 0, rgba(34, 29, 21, 0.8) 40px, transparent 41px),
+          radial-gradient(circle at 18% 70%, rgba(34, 29, 21, 0.8) 0, rgba(34, 29, 21, 0.8) 26px, transparent 27px),
+          radial-gradient(circle at 12% 72%, rgba(34, 29, 21, 0.8) 0, rgba(34, 29, 21, 0.8) 28px, transparent 29px),
+          linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(90, 56, 38, 0.6) 75%, rgba(90, 56, 38, 0.9) 100%);
+        mix-blend-mode: multiply;
+        opacity: 0.7;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+        position: relative;
+      }
+
+      .savanna {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.5;
+      }
+
+      .savanna::before,
+      .savanna::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 35%;
+        background-repeat: no-repeat;
+      }
+
+      .savanna::before {
+        background-image:
+          radial-gradient(110px 50px at 12% 92%, #3b2a1f 70%, transparent 72%),
+          radial-gradient(140px 65px at 42% 96%, #3b2a1f 70%, transparent 72%),
+          radial-gradient(120px 55px at 78% 94%, #3b2a1f 70%, transparent 72%);
+      }
+
+      .savanna::after {
+        background-image:
+          radial-gradient(25px 20px at 20% 86%, #2f2018 70%, transparent 72%),
+          radial-gradient(25px 20px at 22% 83%, #2f2018 70%, transparent 72%),
+          radial-gradient(60px 35px at 20% 90%, #2f2018 70%, transparent 72%),
+          radial-gradient(28px 16px at 33% 87%, #2f2018 70%, transparent 72%),
+          radial-gradient(28px 16px at 35% 84%, #2f2018 70%, transparent 72%),
+          radial-gradient(60px 32px at 34% 90%, #2f2018 70%, transparent 72%),
+          radial-gradient(40px 20px at 80% 88%, #2f2018 70%, transparent 72%),
+          radial-gradient(40px 20px at 82% 85%, #2f2018 70%, transparent 72%),
+          radial-gradient(80px 45px at 80% 95%, #2f2018 70%, transparent 72%);
+        opacity: 0.9;
+      }
+
+      .icon-row {
+        position: absolute;
+        top: 14%;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+        opacity: 0.45;
+        font-size: 1.2rem;
+      }
+
+      .card {
+        max-width: 640px;
+        width: 100%;
+        background: var(--card);
+        padding: 36px;
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        text-align: center;
+        border: 2px solid rgba(255, 107, 107, 0.15);
+      }
+
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin: 0 0 12px;
+      }
+
+      .subtitle {
+        font-size: 1.05rem;
+        color: var(--muted);
+        margin: 0 0 18px;
+      }
+
+      .quote {
+        font-style: italic;
+        color: #b23a48;
+        margin: 0 0 28px;
+        font-size: 1.05rem;
+      }
+
+      .hearts {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .heart {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: #ff6b6b;
+        transform: rotate(45deg);
+        opacity: 0.65;
+        animation: float 8s linear infinite;
+      }
+
+      .heart::before,
+      .heart::after {
+        content: "";
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: #ff6b6b;
+        border-radius: 50%;
+      }
+
+      .heart::before {
+        top: -9px;
+        left: 0;
+      }
+
+      .heart::after {
+        left: -9px;
+        top: 0;
+      }
+
+      .h1 { left: 10%; animation-delay: 0s; animation-duration: 7s; }
+      .h2 { left: 25%; animation-delay: 1s; animation-duration: 9s; }
+      .h3 { left: 45%; animation-delay: 2s; animation-duration: 8s; }
+      .h4 { left: 65%; animation-delay: 0.5s; animation-duration: 10s; }
+      .h5 { left: 80%; animation-delay: 1.5s; animation-duration: 7.5s; }
+      .h6 { left: 92%; animation-delay: 2.5s; animation-duration: 8.5s; }
+      .h7 { left: 5%; animation-delay: 0.8s; animation-duration: 11s; }
+      .h8 { left: 35%; animation-delay: 1.8s; animation-duration: 12s; }
+      .h9 { left: 55%; animation-delay: 0.2s; animation-duration: 9.5s; }
+      .h10 { left: 75%; animation-delay: 2.2s; animation-duration: 10.5s; }
+      .h11 { left: 88%; animation-delay: 1.2s; animation-duration: 13s; }
+      .h12 { left: 15%; animation-delay: 2.8s; animation-duration: 11.5s; }
+
+      @keyframes float {
+        0% {
+          transform: translateY(110vh) rotate(45deg) scale(0.8);
+          opacity: 0;
+        }
+        10% { opacity: 0.6; }
+        100% {
+          transform: translateY(-20vh) rotate(45deg) scale(1);
+          opacity: 0;
+        }
+      }
+
+      .actions {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .btn {
+        border: none;
+        padding: 14px 18px;
+        border-radius: 999px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 18px rgba(47, 31, 27, 0.15);
+      }
+
+      .btn-yes {
+        background: var(--yes);
+        color: #fff;
+      }
+
+      .btn-maybe {
+        background: var(--maybe);
+        color: #2f1f1b;
+      }
+
+      .btn-no {
+        background: var(--no);
+        color: #fff;
+      }
+
+      .result {
+        padding: 16px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px dashed rgba(47, 31, 27, 0.2);
+        color: var(--muted);
+        min-height: 56px;
+        display: grid;
+        place-items: center;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .result.show {
+        transform: scale(1.02);
+        box-shadow: 0 12px 24px rgba(47, 31, 27, 0.12);
+      }
+
+      .countdown {
+        font-weight: 600;
+        color: #b23a48;
+      }
+
+      .btn-yes.pulse {
+        animation: pulse 1s ease;
+      }
+
+      @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.06); }
+        100% { transform: scale(1); }
+      }
+
+      @media (min-width: 640px) {
+        .actions {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="savanna" aria-hidden="true"></div>
+      <div class="icon-row" aria-hidden="true">✦ ✧ ✦ ✧ ✦</div>
+      <div class="hearts" aria-hidden="true">
+        <span class="heart h1"></span>
+        <span class="heart h2"></span>
+        <span class="heart h3"></span>
+        <span class="heart h4"></span>
+        <span class="heart h5"></span>
+        <span class="heart h6"></span>
+        <span class="heart h7"></span>
+        <span class="heart h8"></span>
+        <span class="heart h9"></span>
+        <span class="heart h10"></span>
+        <span class="heart h11"></span>
+        <span class="heart h12"></span>
+      </div>
+      <section class="card">
+        <p class="eyebrow">Un invito speciale</p>
+        <h1>Asia, vuoi passare San Valentino con me?</h1>
+        <p class="subtitle">
+          Niente fronzoli: solo noi, una cena che scegli tu e un sacco di
+          sorrisi.
+        </p>
+        <p class="subtitle">
+          Ti porto a sushi il 14 febbraio 2026, la sera, in
+          <strong>Lohtorstr. 7 · 74072 Heilbronn</strong>.
+        </p>
+        <p class="quote">
+          Con te, anche le cose semplici diventano speciali.
+        </p>
+
+        <div class="actions">
+          <button class="btn btn-yes" id="yesBtn">Si, con piacere</button>
+          <button class="btn btn-maybe" id="maybeBtn">Ne parliamo</button>
+          <button class="btn btn-no" id="noBtn">No</button>
+        </div>
+
+        <div class="result" id="result" aria-live="polite">
+          Clicca un tasto per rispondere.
+        </div>
+        <p class="countdown" id="countdown"></p>
+      </section>
+    </main>
+
+    <script>
+      const result = document.getElementById("result");
+      const yesBtn = document.getElementById("yesBtn");
+      const maybeBtn = document.getElementById("maybeBtn");
+      const noBtn = document.getElementById("noBtn");
+
+      const sushiName = "Tokyo Sushi";
+      const sushiAddress = "Lohtorstr. 7 · 74072 Heilbronn";
+      const sushiDate = "14 febbraio 2026";
+      const sushiTime = "20:30";
+      const countdown = document.getElementById("countdown");
+
+      function setResult(text) {
+        result.textContent = text;
+        result.classList.remove("show");
+        void result.offsetWidth;
+        result.classList.add("show");
+      }
+
+      function updateCountdown() {
+        const target = new Date(2026, 1, 14, 20, 30);
+        const now = new Date();
+        const diff = target - now;
+        if (diff <= 0) {
+          countdown.textContent = "E' la nostra serata!";
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        countdown.textContent =
+          `Mancano ${days} giorni, ${hours} ore e ${minutes} minuti.`;
+      }
+
+      yesBtn.addEventListener("click", () => {
+        yesBtn.classList.remove("pulse");
+        void yesBtn.offsetWidth;
+        yesBtn.classList.add("pulse");
+        setResult(
+          `Perfetto! Andiamo da ${sushiName}: ${sushiDate}, ${sushiTime}. ` +
+          `Indirizzo: ${sushiAddress}.`
+        );
+      });
+
+      maybeBtn.addEventListener("click", () => {
+        setResult(
+          `Ok, ne parliamo con calma. Io intanto prenoto per ` +
+          `${sushiDate} alle ${sushiTime}.`
+        );
+      });
+
+      noBtn.addEventListener("click", () => {
+        setResult("Ok, rispetto la tua scelta. Ma sappi che ti adoro lo stesso.");
+      });
+
+      updateCountdown();
+      setInterval(updateCountdown, 60000);
+    </script>
+  </body>
+</html>
